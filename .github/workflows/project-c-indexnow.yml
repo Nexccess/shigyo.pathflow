@@ -1,0 +1,25 @@
+name: Project C IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sitemap.xml'
+      - 'column/*.html'
+      - '2126cf381bc96f9749e63cf72d701032.txt'
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.repository == 'Nexccess/shigyo.pathflow' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify IndexNow after verifying deployed content
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python3 scripts/project-c-indexnow.py
